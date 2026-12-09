@@ -35,3 +35,20 @@ Le vrai meilleur k est peut-être plus grand. Il faut élargir la grille (150, 2
 **4. Pourquoi chercher sur le train seulement ?**
 
 La validation sert à choisir le modèle et le seuil, le test à annoncer le résultat final. Régler les hyperparamètres sur l'un des deux ferait fuir de l'information : le score deviendrait trop optimiste et on ne pourrait plus mesurer honnêtement le modèle. La validation croisée sur le train suffit pour régler.
+
+## Suivi MLflow (normalisation standard)
+
+| Modèle | seuil | PR AUC (CV) | cout_val | cout_test |
+|---|---|---|---|---|
+| hgb | 0.10 | 0.430 | 28 800 € | 28 955 € |
+| rf | 0.15 | 0.417 | 29 655 € | 29 890 € |
+| logreg | 0.10 | 0.390 | 32 165 € | 31 605 € |
+| knn | 0.10 | 0.337 | 32 290 € | 33 275 € |
+
+**1. Quel modèle choisissez-vous, et pourquoi ?**
+
+hgb : c'est le coût de validation le plus bas (28 800 €, soit 855 € de moins que rf), et il a aussi la meilleure PR AUC. Le coût annoncé sur le test est de 28 955 €.
+
+**2. Pourquoi choisir sur cout_val et pas sur cout_test ?**
+
+Le test ne sert qu'à annoncer le résultat final. Si on choisit le modèle avec, le coût annoncé devient trop optimiste, car le choix a été fait en regardant ces données. On choisit sur la validation, puis on mesure une seule fois sur le test.
