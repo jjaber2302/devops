@@ -52,3 +52,15 @@ hgb : c'est le coût de validation le plus bas (28 800 €, soit 855 € de moin
 **2. Pourquoi choisir sur cout_val et pas sur cout_test ?**
 
 Le test ne sert qu'à annoncer le résultat final. Si on choisit le modèle avec, le coût annoncé devient trop optimiste, car le choix a été fait en regardant ces données. On choisit sur la validation, puis on mesure une seule fois sur le test.
+
+## Registre de modèles
+
+`@champion` : version 2, hgb (28 800 €) · `@challenger` : version 3, rf (29 655 €)
+
+**1. Pourquoi l'API de la séance 5 chargera-t-elle @champion, et non version 2 ?**
+
+Une version ne change jamais : si un meilleur modèle devient la version 5, une API qui charge « version 2 » devrait être modifiée et redéployée. L'alias, lui, se déplace dans le registre : l'API charge toujours `models:/bank-marketing@champion`, sans toucher à son code. Pour revenir en arrière, il suffit de remettre l'alias sur l'ancienne version.
+
+**2. Pourquoi le challenger doit-il être un autre type de modèle ?**
+
+Un autre réglage du même modèle aurait les mêmes faiblesses et se tromperait sur les mêmes clients : ce ne serait pas une vraie solution de secours. Un autre type (rf au lieu de hgb) fait des erreurs différentes et reste utilisable si le champion pose problème.
